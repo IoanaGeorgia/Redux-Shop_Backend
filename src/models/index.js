@@ -9,6 +9,8 @@ import { UserVoucher } from './UserVoucher.js';
 import { Option } from './Option.js';
 import { OptionValue } from './OptionValue.js';
 import { ProductVariant } from './ProductVariant.js';
+import {BackendUser} from './BackendUser.js';
+
 
 User.hasMany(Order, { foreignKey: 'userId', onDelete: 'CASCADE' });
 Order.belongsTo(User, { foreignKey: 'userId' });
@@ -44,4 +46,4 @@ ProductVariant.belongsToMany(OptionValue, { through: 'VariantOptionValues' });
 OptionValue.belongsToMany(ProductVariant, { through: 'VariantOptionValues' });
 
 
-export { sequelize, User, Order, OrderItem, Product, Contact, Voucher, UserVoucher, ProductVariant, Option, OptionValue };
+export { sequelize, User, Order, OrderItem, Product, Contact, Voucher, UserVoucher, ProductVariant, Option, OptionValue, BackendUser };

@@ -8,6 +8,7 @@ import ordersRouter from './routes/orders.js';
 import authRouter from './routes/auth.js';
 import userRouter from './routes/user.js';
 import contactRouter from './routes/contact.js';
+import adminRouter from './routes/admin.js';
 import session from 'express-session';
 import connectSessionSequelize from "connect-session-sequelize";
 import cors from 'cors';
@@ -22,7 +23,7 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: ['http://localhost:5173', 'http://localhost:5174'], 
   credentials: true
 }));
 
@@ -59,6 +60,7 @@ app.use(
   app.use('/api/auth', authRouter);
   app.use('/api/user', userRouter);
   app.use('/api/contact', contactRouter)
+  app.use('/api/admin', adminRouter);
 
 const startServer = async () => {
   try {
